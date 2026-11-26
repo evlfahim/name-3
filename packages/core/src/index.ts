@@ -36,6 +36,15 @@ export {
 } from './stats.js';
 
 export {
+  type CaptureInput,
+  type CapturedSnippet,
+  CaptureError,
+  suggestTitle,
+  captureSelection,
+  captureSnippet,
+} from './capture.js';
+
+export {
   exportJson,
   importJson,
   exportMarkdown,
