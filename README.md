@@ -42,3 +42,14 @@ The web UI is local-first: snippets live in the browser's `localStorage` (no ser
 - Stats dashboard: totals, most-used, recently-used and tag frequency
 
 Note: the web UI stores data in the browser, separate from the CLI's `~/.snippetshelf/store.json`. Import/export (step 7) will bridge the two.
+
+## VS Code extension
+
+`packages/vscode-ext` — thin wrapper over `@snippetshelf/core`.
+
+- Sidebar tree view ("Snippets") listing snippets sorted by usage; click a snippet to insert it.
+- Commands: `SnippetShelf: Insert Snippet` (quick-pick + placeholder prompts), `SnippetShelf: Capture Selection` (save current selection), `SnippetShelf: Show Stats`, `SnippetShelf: Refresh`.
+- Store lives at `<globalStorage>/store.json` (same JSON format as CLI/web).
+
+Build: `cd packages/vscode-ext && npm run build` (esbuild bundle).
+Run: `code --extensionDevelopmentPath ./packages/vscode-ext` (requires VS Code installed; not available in this sandbox).

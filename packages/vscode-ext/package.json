@@ -5,23 +5,67 @@
   "private": true,
   "description": "One-click insert snippets into VS Code",
   "publisher": "snippetshelf",
-  "engines": { "vscode": "^1.90.0" },
-  "categories": ["Other"],
-  "activationEvents": ["onCommand:snippetshelf.insert"],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:snippetshelf.snippets",
+    "onCommand:snippetshelf.insert",
+    "onCommand:snippetshelf.capture",
+    "onCommand:snippetshelf.stats"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
-      { "command": "snippetshelf.insert", "title": "SnippetShelf: Insert Snippet" }
-    ]
+      {
+        "command": "snippetshelf.insert",
+        "title": "SnippetShelf: Insert Snippet"
+      },
+      {
+        "command": "snippetshelf.capture",
+        "title": "SnippetShelf: Capture Selection"
+      },
+      {
+        "command": "snippetshelf.stats",
+        "title": "SnippetShelf: Show Stats"
+      },
+      {
+        "command": "snippetshelf.refresh",
+        "title": "SnippetShelf: Refresh"
+      }
+    ],
+    "views": {
+      "snippetshelf": [
+        {
+          "id": "snippetshelf.snippets",
+          "name": "Snippets"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "snippetshelf.refresh",
+          "when": "view == snippetshelf.snippets",
+          "group": "navigation"
+        }
+      ]
+    }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "node esbuild.js",
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -watch -p tsconfig.json"
   },
   "dependencies": {
     "@snippetshelf/core": "*"
   },
   "devDependencies": {
     "@types/vscode": "^1.90.0",
+    "esbuild": "^0.28.2",
     "typescript": "^5.6.0"
   }
 }
