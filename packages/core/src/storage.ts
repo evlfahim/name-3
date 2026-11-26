@@ -1,6 +1,7 @@
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { normalizeTags } from './tags.js';
 
 export interface Snippet {
   id: string;
@@ -101,7 +102,7 @@ export function createSnippet(input: { title: string; body: string; tags?: strin
     id: randomUUID(),
     title: input.title,
     body: input.body,
-    tags: input.tags ?? [],
+    tags: normalizeTags(input.tags ?? []),
     folder: input.folder ?? '',
     createdAt: ts,
     updatedAt: ts,

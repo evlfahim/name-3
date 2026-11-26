@@ -16,6 +16,26 @@ export {
 } from './storage.js';
 
 export {
+  normalizeTag,
+  normalizeTags,
+  allTags,
+  tagCounts,
+} from './tags.js';
+
+export {
+  type SearchResult,
+  searchSnippets,
+  filterByTags,
+  filterByFolder,
+} from './search.js';
+
+export {
+  type UsageStats,
+  computeStats,
+  recordInsertInStore,
+} from './stats.js';
+
+export {
   type Placeholder,
   type Segment,
   parsePlaceholders,
