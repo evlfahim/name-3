@@ -5,17 +5,21 @@ import {
   type Snippet,
 } from '@snippetshelf/core';
 
-function storePath(args: string[]): string {
-  const i = args.indexOf('--store');
-  if (i !== -1 && args[i + 1]) return args[i + 1];
-  return process.env.SNIPPETSHELF_STORE ?? defaultStorePath();
+function extractStore(args: string[]): { path: string | undefined; rest: string[] } {
+  const rest: string[] = [];
+  let path: string | undefined;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--store' && args[i + 1]) { path = args[i + 1]; i++; continue; }
+    rest.push(args[i]);
+  }
+  return { path, rest };
 }
 
 function usage(): string {
   return `snippetshelf - local-first snippet manager
 
 Usage:
-  snippetshelf <command> [options]
+  snippetshelf [--store <path>] <command> [options]
 
 Commands:
   list [--folder <f>] [--tag <t>]     List snippets (sorted by usage)
@@ -62,14 +66,15 @@ function fmtDate(iso: string | null): string {
 }
 
 async function main(): Promise<void> {
-  const args = process.argv.slice(2);
+  const rawArgs = process.argv.slice(2);
+  const { path: flagStore, rest: args } = extractStore(rawArgs);
   if (args.length === 0 || args[0] === '--help' || args[0] === '-h' || args[0] === 'help') {
     process.stdout.write(usage());
     return;
   }
   const cmd = args[0];
   const rest = args.slice(1);
-  const path = storePath(rest);
+  const path = flagStore ?? process.env.SNIPPETSHELF_STORE ?? defaultStorePath();
   const store = await loadStore(path);
 
   if (cmd === 'list') {
