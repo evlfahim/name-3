@@ -34,7 +34,7 @@ VS Code extension and Obsidian plugin both import the shared core package (stora
 - [x] 4. Implement tagging, fuzzy search and usage-stats recording with tests; run `npm test -- core`
 - [x] 5. Build CLI (list/search/insert/stats) on core; run `snippetshelf --help`
 - [x] 6. Build local web UI (Vite/React): browse, search, tag, insert, stats dashboard; run `npm run dev`
-- [ ] 7. Add import/export (JSON + Markdown) with tests; run `npm test -- core`
+- [x] 7. Add import/export (JSON + Markdown) with tests; run `npm test -- core`
 - [ ] 8. Add auto-capture: save current selection as snippet; run `npm test -- core`
 - [ ] 9. Implement VS Code extension (insert command + sidebar) wrapping core; run `code --extensionDevelopmentPath ./vscode-ext`
 - [ ] 10. Implement Obsidian plugin (command palette insert) wrapping core; run `npm run build` in obsidian-plugin

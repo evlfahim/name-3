@@ -36,6 +36,13 @@ export {
 } from './stats.js';
 
 export {
+  exportJson,
+  importJson,
+  exportMarkdown,
+  importMarkdown,
+} from './importExport.js';
+
+export {
   type Placeholder,
   type Segment,
   parsePlaceholders,
