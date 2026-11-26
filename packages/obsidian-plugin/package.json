@@ -5,13 +5,15 @@
   "description": "One-click insert snippets into Obsidian",
   "main": "dist/main.js",
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "node esbuild.js",
+    "compile": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@snippetshelf/core": "*"
   },
   "devDependencies": {
     "obsidian": "^1.7.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "esbuild": "^0.21.5"
   }
 }

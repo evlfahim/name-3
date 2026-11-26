@@ -53,3 +53,14 @@ Note: the web UI stores data in the browser, separate from the CLI's `~/.snippet
 
 Build: `cd packages/vscode-ext && npm run build` (esbuild bundle).
 Run: `code --extensionDevelopmentPath ./packages/vscode-ext` (requires VS Code installed; not available in this sandbox).
+
+## Obsidian plugin
+
+`packages/obsidian-plugin` — thin wrapper over `@snippetshelf/core`.
+
+- Command palette: `Insert snippet` (fuzzy search + placeholder prompts, inserts at cursor, records usage), `Capture selection as snippet` (title + tags prompts), `Show snippet stats`.
+- Store lives at `<vault>/.obsidian/snippetshelf/store.json` (same JSON format as CLI/VS Code).
+- Desktop only (uses `FileSystemAdapter`).
+
+Build: `cd packages/obsidian-plugin && npm run build` (esbuild bundle → `dist/main.js`).
+Install: copy `dist/main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/snippetshelf/`, then enable the plugin in Obsidian settings.

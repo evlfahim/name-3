@@ -1,0 +1,9 @@
+{
+  "id": "snippetshelf",
+  "name": "SnippetShelf",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Local-first snippet manager with placeholders, tags and usage stats",
+  "author": "SnippetShelf",
+  "isDesktopOnly": true
+}
