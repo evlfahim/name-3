@@ -93,7 +93,7 @@ Install: copy `dist/main.js`, `manifest.json` and `styles.css` into `<vault>/.ob
    - Storage: `loadStore(path)`, `saveStore(path, store)`, `createSnippet`, `updateSnippet`, `deleteSnippet`, `recordInsert`, `defaultStorePath()`.
    - Placeholders: `parsePlaceholders`, `uniquePlaceholders`, `renderSnippet(body, values)`, `previewSnippet`.
    - Search/stats: `searchSnippets(snippets, query, { limit })`, `filterByTags`, `filterByFolder`, `computeStats(store)`, `tagCounts`.
-   - Capture: `suggestTitle(text)`, `captureSelection(text, opts)`, `captureSnippet(path, text, opts)`.
+   - Capture: `suggestTitle(selection, maxLen?)`, `captureSelection({ selection, title?, tags?, folder? })`, `captureSnippet(path, { selection, title?, tags?, folder? })`.
    - Import/export: `exportJson`, `importJson`, `exportMarkdown`, `importMarkdown`.
 4. **Keep the host thin**: the host owns UI (tree view, command palette, web page) and calls core for data. On insert, call `recordInsert` (or `recordInsertInStore`) and save the store so usage stats flow to every tool.
 5. **Example** (VS Code-style):
