@@ -41,3 +41,34 @@ describe('filterByTags / filterByFolder', () => {
     expect(filterByFolder(snippets, 'db').map(s => s.id)).toEqual(['2']);
   });
 });
+
+describe('resolveSnippet', () => {
+  it('resolves by id', async () => {
+    const { resolveSnippet } = await import('../src/search.js');
+    const r = resolveSnippet(snippets, '1');
+    expect(r.kind).toBe('exact');
+    if (r.kind === 'exact') expect(r.snippet.id).toBe('1');
+  });
+  it('resolves by exact title', async () => {
+    const { resolveSnippet } = await import('../src/search.js');
+    const r = resolveSnippet(snippets, 'SQL select all');
+    expect(r.kind).toBe('exact');
+  });
+  it('flags ambiguous fuzzy matches', async () => {
+    const { resolveSnippet } = await import('../src/search.js');
+    const dup = [snip('a', 'Deploy', 'x'), snip('b', 'Deploy', 'y')];
+    const r = resolveSnippet(dup, 'deploy');
+    expect(r.kind).toBe('ambiguous');
+    if (r.kind === 'ambiguous') expect(r.matches).toHaveLength(2);
+  });
+  it('returns none for no match', async () => {
+    const { resolveSnippet } = await import('../src/search.js');
+    expect(resolveSnippet(snippets, 'zzzqqq').kind).toBe('none');
+  });
+  it('resolves unique fuzzy match', async () => {
+    const { resolveSnippet } = await import('../src/search.js');
+    const r = resolveSnippet(snippets, 'useEffect');
+    expect(r.kind).toBe('unique');
+    if (r.kind === 'unique') expect(r.snippet.id).toBe('1');
+  });
+});

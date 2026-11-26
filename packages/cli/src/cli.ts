@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import {
-  loadStore, recordInsert, searchSnippets, computeStats,
+  loadStore, recordInsert, searchSnippets, resolveSnippet, computeStats,
   renderSnippet, uniquePlaceholders, defaultStorePath,
-  type Snippet,
 } from '@snippetshelf/core';
 
 function extractStore(args: string[]): { path: string | undefined; rest: string[] } {
@@ -45,12 +44,6 @@ function parseSets(args: string[]): Record<string, string> {
     }
   }
   return out;
-}
-
-function findSnippet(snippets: Snippet[], query: string): Snippet | undefined {
-  return snippets.find(s => s.id === query)
-    ?? snippets.find(s => s.title.toLowerCase() === query.toLowerCase())
-    ?? searchSnippets(snippets, query, { limit: 1 })[0]?.snippet;
 }
 
 function previewWithValues(body: string, values: Record<string, string>): string {
@@ -127,8 +120,15 @@ async function main(): Promise<void> {
     }
     const query = positional[0];
     if (!query) { console.error('insert: snippet id or title required'); process.exit(1); }
-    const snippet = findSnippet(store.snippets, query);
-    if (!snippet) { console.error(`Snippet not found: ${query}`); process.exit(1); }
+    const resolved = resolveSnippet(store.snippets, query);
+    if (resolved.kind === 'none') { console.error(`Snippet not found: ${query}`); process.exit(1); }
+    if (resolved.kind === 'ambiguous') {
+      console.error(`Ambiguous match for "${query}":`);
+      for (const m of resolved.matches) console.error(`  ${m.id.slice(0, 8)}  ${m.title}`);
+      console.error('Use the snippet id or a more specific title.');
+      process.exit(1);
+    }
+    const snippet = resolved.snippet;
     const values = parseSets(rest);
     const placeholders = uniquePlaceholders(snippet.body);
     const missing = placeholders.filter(p => !(p.name in values) && p.defaultValue === null);

@@ -43,4 +43,4 @@ VS Code extension and Obsidian plugin both import the shared core package (stora
 - [x] 13. Fix README captureSelection/captureSnippet signatures to match the actual core API (or update core to match docs)
 - [x] 14. Make CLI accept --store/SNIPPETSHELF_STORE before the subcommand as documented
 - [x] 15. Unify web UI storage with the shared store (or wire web inserts/stats into the shared JSON store) so usage stats are consistent across surfaces
-- [ ] 16. Disambiguate fuzzy-matched insert titles (prompt or error on ambiguous matches)
+- [x] 16. Disambiguate fuzzy-matched insert titles (prompt or error on ambiguous matches)

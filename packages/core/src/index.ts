@@ -26,6 +26,8 @@ export {
 export {
   type SearchResult,
   searchSnippets,
+  resolveSnippet,
+  type ResolveResult,
   filterByTags,
   filterByFolder,
 } from './search.js';

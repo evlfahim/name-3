@@ -52,3 +52,26 @@ export function filterByFolder(snippets: Snippet[], folder: string): Snippet[] {
   if (!folder) return snippets;
   return snippets.filter(s => s.folder === folder);
 }
+
+export type ResolveResult =
+  | { kind: 'exact'; snippet: Snippet }
+  | { kind: 'unique'; snippet: Snippet }
+  | { kind: 'ambiguous'; matches: Snippet[] }
+  | { kind: 'none' };
+
+/** Resolve a query (id, exact title, or fuzzy) to a snippet, flagging ambiguity. */
+export function resolveSnippet(snippets: Snippet[], query: string): ResolveResult {
+  const q = query.trim();
+  if (!q) return { kind: 'none' };
+  const byId = snippets.find(s => s.id === q);
+  if (byId) return { kind: 'exact', snippet: byId };
+  const byTitle = snippets.filter(s => s.title.toLowerCase() === q.toLowerCase());
+  if (byTitle.length === 1) return { kind: 'exact', snippet: byTitle[0] };
+  if (byTitle.length > 1) return { kind: 'ambiguous', matches: byTitle };
+  const results = searchSnippets(snippets, q, { limit: 5 });
+  if (results.length === 0) return { kind: 'none' };
+  const top = results[0];
+  const tied = results.filter(r => Math.abs(r.score - top.score) < 1e-9);
+  if (tied.length > 1) return { kind: 'ambiguous', matches: tied.map(r => r.snippet) };
+  return { kind: 'unique', snippet: top.snippet };
+}
