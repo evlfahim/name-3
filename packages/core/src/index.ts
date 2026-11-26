@@ -14,3 +14,14 @@ export {
   deleteSnippet,
   recordInsert,
 } from './storage.js';
+
+export {
+  type Placeholder,
+  type Segment,
+  parsePlaceholders,
+  parseSegments,
+  uniquePlaceholders,
+  renderSnippet,
+  previewSnippet,
+  PlaceholderError,
+} from './placeholders.js';

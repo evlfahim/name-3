@@ -30,7 +30,7 @@ VS Code extension and Obsidian plugin both import the shared core package (stora
 ## Steps
 - [x] 1. Scaffold npm workspace (core, web, cli, vscode-ext, obsidian-plugin) and add vitest; run `npm test`
 - [x] 2. Implement core storage layer (JSON file + schema validation) with tests; run `npm test -- core`
-- [ ] 3. Implement placeholder parsing/rendering (<name>, <name=default>) with tests; run `npm test -- core`
+- [x] 3. Implement placeholder parsing/rendering (<name>, <name=default>) with tests; run `npm test -- core`
 - [ ] 4. Implement tagging, fuzzy search and usage-stats recording with tests; run `npm test -- core`
 - [ ] 5. Build CLI (list/search/insert/stats) on core; run `snippetshelf --help`
 - [ ] 6. Build local web UI (Vite/React): browse, search, tag, insert, stats dashboard; run `npm run dev`
