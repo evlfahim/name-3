@@ -28,3 +28,17 @@ node packages/cli/dist/cli.js --help
 Commands: `list`, `search <query>`, `insert <id|title> [--set name=value]...`, `stats`.
 Store defaults to `~/.snippetshelf/store.json` (override with `--store <path>` or `SNIPPETSHELF_STORE`).
 `insert` renders placeholders (`<name>`, `<name=default>`), prints the result, and records usage.
+
+## Web UI
+
+```sh
+npm run dev   # http://localhost:5173
+```
+
+The web UI is local-first: snippets live in the browser's `localStorage` (no server). It supports:
+- Browse/search snippets (fuzzy, ranked by usage), filter by tag and folder
+- Create/edit/delete snippets with tags, folder and `<name>` / `<name=default>` placeholders
+- Insert: fills placeholders, copies the rendered snippet to the clipboard and records usage
+- Stats dashboard: totals, most-used, recently-used and tag frequency
+
+Note: the web UI stores data in the browser, separate from the CLI's `~/.snippetshelf/store.json`. Import/export (step 7) will bridge the two.
