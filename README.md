@@ -51,13 +51,13 @@ Store defaults to `~/.snippetshelf/store.json` (override with `--store <path>` o
 npm run dev   # http://localhost:5173
 ```
 
-The web UI is local-first: snippets live in the browser's `localStorage` (no server). It supports:
+The web UI is local-first. In dev mode (`npm run dev`) it talks to a small Vite middleware (`/api/store`) that reads/writes the same shared JSON store as the CLI, VS Code extension and Obsidian plugin (`~/.snippetshelf/store.json`, or `$SNIPPETSHELF_STORE`), so inserts and stats are consistent across surfaces. If the API is unreachable (e.g. static build), it falls back to browser `localStorage` (badge shows "local only"). It supports:
 - Browse/search snippets (fuzzy, ranked by usage), filter by tag and folder
 - Create/edit/delete snippets with tags, folder and `<name>` / `<name=default>` placeholders
 - Insert: fills placeholders, copies the rendered snippet to the clipboard and records usage
 - Stats dashboard: totals, most-used, recently-used and tag frequency
 
-Note: the web UI stores data in the browser, separate from the CLI's `~/.snippetshelf/store.json`. Use the core's import/export (`exportJson`/`importJson`, `exportMarkdown`/`importMarkdown`) to bridge the two.
+The dev server exposes the shared store at `/api/store` (GET/PUT). For static builds, use the core's import/export (`exportJson`/`importJson`, `exportMarkdown`/`importMarkdown`) to bridge the browser fallback store with the CLI store.
 
 ### VS Code extension
 

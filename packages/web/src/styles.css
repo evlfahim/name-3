@@ -49,3 +49,13 @@ ol li { display: flex; justify-content: space-between; gap: 12px; border-bottom:
 .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
 .req { color: #b91c1c; font-weight: 600; }
 .error { color: #b91c1c; font-size: 0.85rem; margin: 0; }
+
+.backend-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.backend-badge.shared { background: #dcfce7; color: #166534; }
+.backend-badge.local { background: #fef3c7; color: #92400e; }

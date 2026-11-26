@@ -7,7 +7,40 @@ export function emptyStore(): Store {
   return { version: 1, snippets: [] };
 }
 
-export function loadStore(): Store {
+function newId(): string {
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `id-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+// --- Backend: shared JSON store via dev-server API, with localStorage fallback ---
+
+async function fetchStore(): Promise<Store | null> {
+  try {
+    const res = await fetch('/api/store');
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || data.version !== 1 || !Array.isArray(data.snippets)) return null;
+    return { version: 1, snippets: data.snippets };
+  } catch {
+    return null;
+  }
+}
+
+async function putStore(store: Store): Promise<boolean> {
+  try {
+    const res = await fetch('/api/store', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(store),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+function loadLocal(): Store {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return emptyStore();
@@ -19,15 +52,31 @@ export function loadStore(): Store {
   }
 }
 
-export function saveStore(store: Store): void {
+function saveLocal(store: Store): void {
   localStorage.setItem(KEY, JSON.stringify(store));
 }
 
-function newId(): string {
-  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
-    ? crypto.randomUUID()
-    : `id-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+export interface StoreHandle {
+  store: Store;
+  backend: 'shared' | 'local';
 }
+
+export async function loadStore(): Promise<StoreHandle> {
+  const shared = await fetchStore();
+  if (shared) return { store: shared, backend: 'shared' };
+  return { store: loadLocal(), backend: 'local' };
+}
+
+export async function saveStore(store: Store, backend: 'shared' | 'local'): Promise<void> {
+  if (backend === 'shared') {
+    const ok = await putStore(store);
+    if (ok) return;
+    // fall through to local save if the API is unreachable
+  }
+  saveLocal(store);
+}
+
+// --- Pure helpers (shared by both backends) ---
 
 export function createSnippet(input: { title: string; body: string; tags?: string[]; folder?: string }): Snippet {
   const ts = new Date().toISOString();

@@ -8,7 +8,20 @@ import { loadStore, saveStore, createSnippet, updateSnippet, deleteSnippet, reco
 type Tab = 'browse' | 'stats';
 
 export default function App() {
-  const [store, setStore] = useState<Store>(() => loadStore());
+  const [store, setStore] = useState<Store>({ version: 1, snippets: [] });
+  const [backend, setBackend] = useState<'shared' | 'local'>('local');
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadStore().then(h => {
+      if (cancelled) return;
+      setStore(h.store);
+      setBackend(h.backend);
+      setLoaded(true);
+    });
+    return () => { cancelled = true; };
+  }, []);
   const [tab, setTab] = useState<Tab>('browse');
   const [query, setQuery] = useState('');
   const [tagFilter, setTagFilter] = useState('');
@@ -18,7 +31,10 @@ export default function App() {
   const [insertTarget, setInsertTarget] = useState<Snippet | null>(null);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => { saveStore(store); }, [store]);
+  useEffect(() => {
+    if (!loaded) return;
+    saveStore(store, backend);
+  }, [store, backend, loaded]);
 
   const folders = useMemo(() => [...new Set(store.snippets.map(s => s.folder).filter(Boolean))].sort(), [store]);
   const tags = useMemo(() => allTags(store.snippets), [store]);
@@ -54,10 +70,13 @@ export default function App() {
     setInsertTarget(null);
   };
 
+  if (!loaded) return <div className="app"><p className="muted">Loading…</p></div>;
+
   return (
     <div className="app">
       <header>
         <h1>SnippetShelf</h1>
+        {loaded && <span className={`backend-badge ${backend}`} title={backend === 'shared' ? 'Shared JSON store (~/.snippetshelf/store.json)' : 'Browser localStorage fallback'}>{backend === 'shared' ? 'shared store' : 'local only'}</span>}
         <nav>
           <button className={tab === 'browse' ? 'active' : ''} onClick={() => setTab('browse')}>Browse</button>
           <button className={tab === 'stats' ? 'active' : ''} onClick={() => setTab('stats')}>Stats</button>
