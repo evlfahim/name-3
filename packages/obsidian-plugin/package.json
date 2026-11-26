@@ -1,0 +1,17 @@
+{
+  "name": "snippetshelf-obsidian",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One-click insert snippets into Obsidian",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@snippetshelf/core": "*"
+  },
+  "devDependencies": {
+    "obsidian": "^1.7.0",
+    "typescript": "^5.6.0"
+  }
+}

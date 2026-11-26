@@ -28,7 +28,7 @@ TypeScript/Node core library (storage, placeholders, stats, search) + local web 
 VS Code extension and Obsidian plugin both import the shared core package (storage, placeholder rendering, stats); the extension registers an insert command and a sidebar tree, the Obsidian plugin registers an insert-on-command palette action; core stays UI-free so it can be wrapped or reused anywhere
 
 ## Steps
-- [ ] 1. Scaffold npm workspace (core, web, cli, vscode-ext, obsidian-plugin) and add vitest; run `npm test`
+- [x] 1. Scaffold npm workspace (core, web, cli, vscode-ext, obsidian-plugin) and add vitest; run `npm test`
 - [ ] 2. Implement core storage layer (JSON file + schema validation) with tests; run `npm test -- core`
 - [ ] 3. Implement placeholder parsing/rendering (<name>, <name=default>) with tests; run `npm test -- core`
 - [ ] 4. Implement tagging, fuzzy search and usage-stats recording with tests; run `npm test -- core`
