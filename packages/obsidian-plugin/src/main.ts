@@ -1,19 +1,14 @@
-import { App, FileSystemAdapter, Modal, Notice, Plugin, SuggestModal, TextComponent, MarkdownView } from 'obsidian';
-import * as path from 'node:path';
+import { App, Modal, Notice, Plugin, SuggestModal, TextComponent, MarkdownView } from 'obsidian';
 import {
   loadStore, saveStore, recordInsert, createSnippet,
   uniquePlaceholders, renderSnippet,
   computeStats, suggestTitle, captureSelection as coreCaptureSelection,
+  defaultStorePath,
   type Snippet, type Store,
 } from '@snippetshelf/core';
 
-function storePath(app: App): string {
-  const adapter = app.vault.adapter;
-  if (!(adapter instanceof FileSystemAdapter)) {
-    throw new Error('SnippetShelf: vault adapter is not a FileSystemAdapter (mobile/web?)');
-  }
-  const base = adapter.getBasePath();
-  return path.join(base, app.vault.configDir, 'snippetshelf', 'store.json');
+function storePath(_app: App): string {
+  return process.env.SNIPPETSHELF_STORE ?? defaultStorePath();
 }
 
 async function load(app: App): Promise<Store> {

@@ -1,18 +1,14 @@
 #!/usr/bin/env node
-import { homedir } from 'node:os';
-import { join } from 'node:path';
 import {
   loadStore, recordInsert, searchSnippets, computeStats,
-  renderSnippet, uniquePlaceholders,
+  renderSnippet, uniquePlaceholders, defaultStorePath,
   type Snippet,
 } from '@snippetshelf/core';
-
-const DEFAULT_STORE = join(homedir(), '.snippetshelf', 'store.json');
 
 function storePath(args: string[]): string {
   const i = args.indexOf('--store');
   if (i !== -1 && args[i + 1]) return args[i + 1];
-  return process.env.SNIPPETSHELF_STORE ?? DEFAULT_STORE;
+  return process.env.SNIPPETSHELF_STORE ?? defaultStorePath();
 }
 
 function usage(): string {

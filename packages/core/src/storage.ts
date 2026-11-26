@@ -1,5 +1,6 @@
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { homedir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { normalizeTags } from './tags.js';
 
@@ -159,4 +160,8 @@ export async function recordInsert(path: string, id: string, when = new Date()):
   store.snippets[idx] = updated;
   await saveStore(path, store);
   return updated;
+}
+
+export function defaultStorePath(): string {
+  return join(homedir(), '.snippetshelf', 'store.json');
 }

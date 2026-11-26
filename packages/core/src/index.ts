@@ -13,6 +13,7 @@ export {
   updateSnippet,
   deleteSnippet,
   recordInsert,
+  defaultStorePath,
 } from './storage.js';
 
 export {

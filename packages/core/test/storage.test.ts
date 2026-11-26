@@ -107,3 +107,12 @@ describe('snippet operations', () => {
     await expect(recordInsert(path, 'nope')).rejects.toThrow(StorageError);
   });
 });
+
+describe('defaultStorePath', () => {
+  it('returns a path under the user home .snippetshelf dir', async () => {
+    const { defaultStorePath } = await import('../src/storage.js');
+    const p = defaultStorePath();
+    expect(p.endsWith('.snippetshelf/store.json') || p.endsWith('.snippetshelf\\store.json')).toBe(true);
+    expect(p).toContain('.snippetshelf');
+  });
+});

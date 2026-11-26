@@ -49,7 +49,7 @@ Note: the web UI stores data in the browser, separate from the CLI's `~/.snippet
 
 - Sidebar tree view ("Snippets") listing snippets sorted by usage; click a snippet to insert it.
 - Commands: `SnippetShelf: Insert Snippet` (quick-pick + placeholder prompts), `SnippetShelf: Capture Selection` (save current selection), `SnippetShelf: Show Stats`, `SnippetShelf: Refresh`.
-- Store lives at `<globalStorage>/store.json` (same JSON format as CLI/web).
+- Store lives at `~/.snippetshelf/store.json` (same JSON format as CLI/web); override with `SNIPPETSHELF_STORE`. Inserts record usage via core `recordInsert`, so `snippetshelf stats` reflects plugin inserts.
 
 Build: `cd packages/vscode-ext && npm run build` (esbuild bundle).
 Run: `code --extensionDevelopmentPath ./packages/vscode-ext` (requires VS Code installed; not available in this sandbox).
@@ -59,8 +59,8 @@ Run: `code --extensionDevelopmentPath ./packages/vscode-ext` (requires VS Code i
 `packages/obsidian-plugin` — thin wrapper over `@snippetshelf/core`.
 
 - Command palette: `Insert snippet` (fuzzy search + placeholder prompts, inserts at cursor, records usage), `Capture selection as snippet` (title + tags prompts), `Show snippet stats`.
-- Store lives at `<vault>/.obsidian/snippetshelf/store.json` (same JSON format as CLI/VS Code).
-- Desktop only (uses `FileSystemAdapter`).
+- Store lives at `~/.snippetshelf/store.json` (same JSON format as CLI/VS Code); override with `SNIPPETSHELF_STORE`. Inserts record usage via core `recordInsert`, so `snippetshelf stats` reflects plugin inserts.
+- Desktop only (uses the local filesystem via core's `defaultStorePath`).
 
 Build: `cd packages/obsidian-plugin && npm run build` (esbuild bundle → `dist/main.js`).
 Install: copy `dist/main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/snippetshelf/`, then enable the plugin in Obsidian settings.

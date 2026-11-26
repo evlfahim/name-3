@@ -1,17 +1,17 @@
 import * as vscode from 'vscode';
-import * as path from 'node:path';
 import {
   loadStore, saveStore, recordInsert, createSnippet,
   uniquePlaceholders, renderSnippet,
   computeStats, suggestTitle, captureSelection as coreCaptureSelection,
+  defaultStorePath,
   type Snippet, type Store,
 } from '@snippetshelf/core';
 
 let storePath = '';
 
-function getStorePath(context: vscode.ExtensionContext): string {
+function getStorePath(_context: vscode.ExtensionContext): string {
   if (!storePath) {
-    storePath = path.join(context.globalStorageUri.fsPath, 'store.json');
+    storePath = process.env.SNIPPETSHELF_STORE ?? defaultStorePath();
   }
   return storePath;
 }
